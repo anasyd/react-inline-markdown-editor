@@ -237,7 +237,7 @@ function buildDecorations(view: EditorView): DecorationSet {
   );
 }
 
-export const obsidianDecorations = ViewPlugin.fromClass(
+export const liveMarkdownDecorations = ViewPlugin.fromClass(
   class {
     decorations: DecorationSet;
 

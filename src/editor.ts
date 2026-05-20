@@ -3,7 +3,7 @@ import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { history, defaultKeymap, historyKeymap, indentWithTab } from "@codemirror/commands";
 import { EditorView, keymap, drawSelection, dropCursor, rectangularSelection, crosshairCursor } from "@codemirror/view";
 import { EditorState, Extension, Compartment } from "@codemirror/state";
-import { obsidianDecorations } from "./decorations";
+import { liveMarkdownDecorations } from "./decorations";
 import { darkTheme } from "./theme-dark";
 import { lightTheme } from "./theme-light";
 
@@ -24,7 +24,7 @@ export function buildExtensions(theme: "dark" | "light"): Extension[] {
     // Keyboard shortcuts: standard editing + history shortcuts
     keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
 
-    // Line wrapping (Obsidian wraps lines)
+    // Soft line wrapping
     EditorView.lineWrapping,
 
     // Spell check
@@ -38,8 +38,8 @@ export function buildExtensions(theme: "dark" | "light"): Extension[] {
     rectangularSelection(),
     crosshairCursor(),
 
-    // Our Obsidian decoration plugin
-    obsidianDecorations,
+    // Live-preview syntax decorations
+    liveMarkdownDecorations,
 
     // Theme via Compartment (swappable at runtime)
     themeCompartment.of(getThemeExtension(theme)),

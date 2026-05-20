@@ -1,7 +1,15 @@
 {
   "name": "react-inline-markdown-editor",
-  "version": "2.0.3",
-  "description": "A React component that renders Markdown safely and lets you edit only the active line (Obsidian-style).",
+  "version": "2.0.4",
+  "description": "A React markdown editor with live preview, built on CodeMirror 6 — syntax markers reveal only on the active line.",
+  "keywords": [
+    "react",
+    "markdown",
+    "editor",
+    "codemirror",
+    "live-preview",
+    "wysiwyg"
+  ],
   "license": "MIT",
   "author": "Anas Syed",
   "repository": {
