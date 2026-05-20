@@ -4,28 +4,16 @@ import {
   DecorationSet,
   Decoration,
   ViewUpdate,
-  WidgetType,
   EditorView,
 } from "@codemirror/view";
 import { syntaxTree } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 
-// Zero-width invisible span — used to replace hidden syntax markers
-class HideWidget extends WidgetType {
-  toDOM(): HTMLElement {
-    const s = document.createElement("span");
-    s.style.display = "none";
-    return s;
-  }
-  eq(): boolean {
-    return true;
-  }
-  ignoreEvent(): boolean {
-    return false;
-  }
-}
-
-const HIDE = Decoration.replace({ widget: new HideWidget() });
+// A widgetless replace decoration collapses the range out of layout entirely —
+// the same mechanism code-folding uses. A display:none widget would instead
+// leave a DOM node whose getBoundingClientRect is all-zeros, which breaks
+// posAtCoords hit-testing and makes vertical cursor motion skip lines.
+const HIDE = Decoration.replace({});
 
 type DecoEntry = { from: number; to: number; deco: Decoration };
 
