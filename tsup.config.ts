@@ -11,7 +11,15 @@ export default defineConfig({
   splitting: false,
   target: "es2020",
   outDir: "dist",
-  external: ["react", "react-dom"],
+  external: [
+    "react",
+    "react-dom",
+    "@codemirror/view",
+    "@codemirror/state",
+    "@codemirror/lang-markdown",
+    "@codemirror/language",
+    "@codemirror/commands",
+  ],
   outExtension({ format }) {
     return { js: format === "cjs" ? ".cjs" : ".mjs" };
   },
