@@ -2,6 +2,8 @@
 
 A React markdown editor with live preview, built on [CodeMirror 6](https://codemirror.net/). Syntax markers (`**`, `#`, `` ` ``) stay hidden while you read and reveal only on the line your cursor is on — so the document looks rendered, but every character is still directly editable.
 
+![react-inline-markdown-editor](https://raw.githubusercontent.com/anasyd/react-inline-markdown-editor/main/assets/screenshot.png)
+
 ## Features
 
 - Live preview — headings, **bold**, *italic*, ~~strikethrough~~, `inline code`, links, images, blockquotes, lists and fenced code render in place
