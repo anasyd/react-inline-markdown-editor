@@ -4,6 +4,7 @@ import {
   DecorationSet,
   Decoration,
   ViewUpdate,
+  WidgetType,
   EditorView,
 } from "@codemirror/view";
 import { syntaxTree } from "@codemirror/language";
@@ -14,6 +15,19 @@ import { EditorState } from "@codemirror/state";
 // leave a DOM node whose getBoundingClientRect is all-zeros, which breaks
 // posAtCoords hit-testing and makes vertical cursor motion skip lines.
 const HIDE = Decoration.replace({});
+
+// Renders a list marker (-, *, +) as a typographic bullet.
+class BulletWidget extends WidgetType {
+  toDOM(): HTMLElement {
+    const s = document.createElement("span");
+    s.textContent = "•";
+    s.className = "ob-list-mark";
+    return s;
+  }
+  eq(): boolean {
+    return true;
+  }
+}
 
 type DecoEntry = { from: number; to: number; deco: Decoration };
 
@@ -186,7 +200,14 @@ function buildDecorations(view: EditorView): DecorationSet {
 
     // ── List markers ─────────────────────────────────────────────────
     if (name === "ListMark") {
-      add(from, to, mark("ob-list-mark")); // always visible, just colored
+      const markText = state.doc.sliceString(from, to);
+      const isBullet =
+        markText === "-" || markText === "*" || markText === "+";
+      if (isBullet && !isCursorOnLine(state, from)) {
+        add(from, to, Decoration.replace({ widget: new BulletWidget() }));
+      } else {
+        add(from, to, mark("ob-list-mark"));
+      }
     }
 
     // ── Fenced code blocks ───────────────────────────────────────────
@@ -225,7 +246,15 @@ export const obsidianDecorations = ViewPlugin.fromClass(
     }
 
     update(update: ViewUpdate) {
-      if (update.docChanged || update.selectionSet || update.viewportChanged) {
+      // Rebuild on background-parse progress too: syntaxTree() returns a new
+      // tree as the parser advances, and the initial mount often only has the
+      // first viewport parsed — without this, off-screen lines never decorate.
+      if (
+        update.docChanged ||
+        update.selectionSet ||
+        update.viewportChanged ||
+        syntaxTree(update.startState) !== syntaxTree(update.state)
+      ) {
         this.decorations = buildDecorations(update.view);
       }
     }
