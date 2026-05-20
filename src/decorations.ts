@@ -1,0 +1,250 @@
+// src/decorations.ts
+import {
+  ViewPlugin,
+  DecorationSet,
+  Decoration,
+  ViewUpdate,
+  WidgetType,
+  EditorView,
+} from "@codemirror/view";
+import { syntaxTree } from "@codemirror/language";
+import { RangeSetBuilder, EditorState } from "@codemirror/state";
+
+// Zero-width invisible span — used to replace hidden syntax markers
+class HideWidget extends WidgetType {
+  toDOM(): HTMLElement {
+    const s = document.createElement("span");
+    s.style.display = "none";
+    return s;
+  }
+  eq(): boolean {
+    return true;
+  }
+  ignoreEvent(): boolean {
+    return false;
+  }
+}
+
+const HIDE = Decoration.replace({ widget: new HideWidget() });
+
+type DecoEntry = { from: number; to: number; deco: Decoration };
+
+function isCursorInRange(state: EditorState, from: number, to: number): boolean {
+  for (const range of state.selection.ranges) {
+    if (range.from >= from && range.to <= to) return true;
+    if (range.from <= to && range.to >= from) return true;
+  }
+  return false;
+}
+
+function isCursorOnLine(state: EditorState, from: number): boolean {
+  const line = state.doc.lineAt(from);
+  for (const range of state.selection.ranges) {
+    if (range.from >= line.from && range.from <= line.to) return true;
+  }
+  return false;
+}
+
+function buildDecorations(view: EditorView): DecorationSet {
+  const { state } = view;
+  const entries: DecoEntry[] = [];
+
+  const add = (from: number, to: number, deco: Decoration) => {
+    if (from < to) entries.push({ from, to, deco });
+  };
+
+  const mark = (cls: string) => Decoration.mark({ class: cls });
+
+  syntaxTree(state).cursor().iterate((node) => {
+    const { name, from, to } = node;
+
+    // ── ATX Headings ──────────────────────────────────────────────────────
+    // Level derived from node name: ATXHeading1 → h1, etc.
+    if (/^ATXHeading[1-6]$/.test(name)) {
+      const level = name.slice(-1); // "1"–"6"
+      add(from, to, mark(`ob-h${level}`));
+    }
+
+    // HeaderMark = the leading `# ` characters in ATX headings
+    if (name === "HeaderMark") {
+      if (isCursorOnLine(state, from)) {
+        add(from, to, mark("ob-syntax")); // show dimmed
+      } else {
+        add(from, to, HIDE); // hide when cursor is elsewhere
+      }
+    }
+
+    // ── Strong emphasis (bold): **text** or __text__ ───────────────────
+    if (name === "StrongEmphasis") {
+      if (!isCursorInRange(state, from, to)) {
+        add(from, to, mark("ob-bold"));
+      }
+    }
+
+    // ── Emphasis (italic): *text* or _text_ ────────────────────────────
+    if (name === "Emphasis") {
+      if (!isCursorInRange(state, from, to)) {
+        add(from, to, mark("ob-italic"));
+      }
+    }
+
+    // EmphasisMark = ** / * / __ / _ markers (shared by bold and italic)
+    if (name === "EmphasisMark") {
+      const parentFrom = node.node.parent?.from ?? from;
+      const parentTo = node.node.parent?.to ?? to;
+      if (isCursorInRange(state, parentFrom, parentTo)) {
+        add(from, to, mark("ob-syntax")); // show dimmed
+      } else {
+        add(from, to, HIDE); // hide
+      }
+    }
+
+    // ── Strikethrough: ~~text~~ (GFM) ─────────────────────────────────
+    if (name === "Strikethrough") {
+      if (!isCursorInRange(state, from, to)) {
+        add(from, to, mark("ob-strikethrough"));
+      }
+    }
+    if (name === "StrikethroughMark") {
+      const parentFrom = node.node.parent?.from ?? from;
+      const parentTo = node.node.parent?.to ?? to;
+      if (isCursorInRange(state, parentFrom, parentTo)) {
+        add(from, to, mark("ob-syntax"));
+      } else {
+        add(from, to, HIDE);
+      }
+    }
+
+    // ── Inline code: `code` ───────────────────────────────────────────
+    if (name === "InlineCode") {
+      if (!isCursorInRange(state, from, to)) {
+        add(from, to, mark("ob-code"));
+      }
+    }
+    // CodeMark inside InlineCode = the backtick(s)
+    if (name === "CodeMark" && node.node.parent?.name === "InlineCode") {
+      const parentFrom = node.node.parent.from;
+      const parentTo = node.node.parent.to;
+      if (isCursorInRange(state, parentFrom, parentTo)) {
+        add(from, to, mark("ob-syntax"));
+      } else {
+        add(from, to, HIDE);
+      }
+    }
+
+    // ── Links: [text](url) ────────────────────────────────────────────
+    if (name === "Link") {
+      if (!isCursorInRange(state, from, to)) {
+        add(from, to, mark("ob-link"));
+      }
+    }
+    // LinkMark = [ ] ( ) characters in links
+    if (name === "LinkMark" && node.node.parent?.name === "Link") {
+      const parentFrom = node.node.parent.from;
+      const parentTo = node.node.parent.to;
+      if (isCursorInRange(state, parentFrom, parentTo)) {
+        add(from, to, mark("ob-syntax"));
+      } else {
+        add(from, to, HIDE);
+      }
+    }
+    // URL inside Link (the url part) — hide when cursor away
+    if (name === "URL" && node.node.parent?.name === "Link") {
+      const parentFrom = node.node.parent.from;
+      const parentTo = node.node.parent.to;
+      if (!isCursorInRange(state, parentFrom, parentTo)) {
+        add(from, to, HIDE);
+      } else {
+        add(from, to, mark("ob-syntax"));
+      }
+    }
+
+    // ── Images: ![alt](url) ──────────────────────────────────────────
+    if (name === "Image") {
+      if (!isCursorInRange(state, from, to)) {
+        add(from, to, mark("ob-image"));
+      }
+    }
+    if (name === "LinkMark" && node.node.parent?.name === "Image") {
+      const parentFrom = node.node.parent.from;
+      const parentTo = node.node.parent.to;
+      if (isCursorInRange(state, parentFrom, parentTo)) {
+        add(from, to, mark("ob-syntax"));
+      } else {
+        add(from, to, HIDE);
+      }
+    }
+    if (name === "URL" && node.node.parent?.name === "Image") {
+      const parentFrom = node.node.parent.from;
+      const parentTo = node.node.parent.to;
+      if (!isCursorInRange(state, parentFrom, parentTo)) {
+        add(from, to, HIDE);
+      } else {
+        add(from, to, mark("ob-syntax"));
+      }
+    }
+
+    // ── Blockquote ────────────────────────────────────────────────────
+    if (name === "Blockquote") {
+      add(from, to, mark("ob-blockquote"));
+    }
+    if (name === "BlockquoteMark") {
+      if (isCursorOnLine(state, from)) {
+        add(from, to, mark("ob-blockquote-mark"));
+      } else {
+        add(from, to, mark("ob-blockquote-mark")); // always show `>` but styled
+      }
+    }
+
+    // ── List markers ─────────────────────────────────────────────────
+    if (name === "ListMark") {
+      add(from, to, mark("ob-list-mark")); // always visible, just colored
+    }
+
+    // ── Fenced code blocks ───────────────────────────────────────────
+    if (name === "FencedCode") {
+      add(from, to, mark("ob-code-block"));
+    }
+    // CodeMark inside FencedCode = the ``` or ~~~ fence lines
+    if (name === "CodeMark" && node.node.parent?.name === "FencedCode") {
+      add(from, to, mark("ob-fence-mark"));
+    }
+    // CodeInfo = language specifier after opening fence
+    if (name === "CodeInfo") {
+      add(from, to, mark("ob-code-info"));
+    }
+
+    // ── Horizontal rule ──────────────────────────────────────────────
+    if (name === "HorizontalRule") {
+      add(from, to, mark("ob-hr"));
+    }
+  });
+
+  // Sort by from ASC, then to DESC (outer spans before inner for same start)
+  entries.sort((a, b) =>
+    a.from !== b.from ? a.from - b.from : b.to - a.to
+  );
+
+  const builder = new RangeSetBuilder<Decoration>();
+  for (const { from, to, deco } of entries) {
+    builder.add(from, to, deco);
+  }
+  return builder.finish();
+}
+
+export const obsidianDecorations = ViewPlugin.fromClass(
+  class {
+    decorations: DecorationSet;
+
+    constructor(view: EditorView) {
+      this.decorations = buildDecorations(view);
+    }
+
+    update(update: ViewUpdate) {
+      if (update.docChanged || update.selectionSet || update.viewportChanged) {
+        this.decorations = buildDecorations(update.view);
+      }
+    }
+  },
+  { decorations: (instance) => instance.decorations }
+);
