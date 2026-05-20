@@ -1,6 +1,6 @@
 {
   "name": "react-inline-markdown-editor",
-  "version": "2.0.4",
+  "version": "2.1.0",
   "description": "A React markdown editor with live preview, built on CodeMirror 6 — syntax markers reveal only on the active line.",
   "keywords": [
     "react",
