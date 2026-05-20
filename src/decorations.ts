@@ -29,6 +29,37 @@ class BulletWidget extends WidgetType {
   }
 }
 
+// Renders an ![alt](url) image. Falls back to alt text on a load error.
+class ImageWidget extends WidgetType {
+  constructor(
+    readonly url: string,
+    readonly alt: string,
+  ) {
+    super();
+  }
+  eq(other: ImageWidget): boolean {
+    return other.url === this.url && other.alt === this.alt;
+  }
+  toDOM(): HTMLElement {
+    const img = document.createElement("img");
+    img.src = this.url;
+    img.alt = this.alt;
+    img.className = "ob-image-embed";
+    img.style.maxWidth = "100%";
+    img.style.maxHeight = "320px";
+    img.style.minHeight = "20px";
+    img.style.borderRadius = "6px";
+    img.style.display = "block";
+    img.onerror = () => {
+      const span = document.createElement("span");
+      span.className = "ob-image";
+      span.textContent = this.alt || this.url;
+      img.replaceWith(span);
+    };
+    return img;
+  }
+}
+
 type DecoEntry = { from: number; to: number; deco: Decoration };
 
 function isCursorInRange(state: EditorState, from: number, to: number): boolean {
@@ -163,9 +194,23 @@ function buildDecorations(view: EditorView): DecorationSet {
 
     // ── Images: ![alt](url) ──────────────────────────────────────────
     if (name === "Image") {
-      if (!isCursorInRange(state, from, to)) {
-        add(from, to, mark("ob-image"));
+      // Cursor off the line: replace the whole ![](...) with a rendered img.
+      // return false so the iterator does not descend into the image's
+      // LinkMark/URL children (their decorations would overlap the replace
+      // and crash the range set).
+      if (!isCursorOnLine(state, from)) {
+        const text = state.doc.sliceString(from, to);
+        const m = text.match(/^!\[([^\]]*)\]\(([^)\s]+)/);
+        if (m) {
+          add(
+            from,
+            to,
+            Decoration.replace({ widget: new ImageWidget(m[2], m[1]) }),
+          );
+          return false;
+        }
       }
+      add(from, to, mark("ob-image"));
     }
     if (name === "LinkMark" && node.node.parent?.name === "Image") {
       const parentFrom = node.node.parent.from;
