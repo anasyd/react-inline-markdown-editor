@@ -5,6 +5,7 @@ import * as React from "react";
 import { EditorView, ViewUpdate } from "@codemirror/view";
 import { EditorState } from "@codemirror/state";
 import { buildExtensions, themeCompartment, getThemeExtension } from "./editor";
+import { Toolbar } from "./Toolbar";
 
 export type InlineMarkdownEditorProps = {
   /** Controlled markdown content */
@@ -13,11 +14,17 @@ export type InlineMarkdownEditorProps = {
   onChange: (next: string) => void;
   /** Visual theme. Defaults to "dark". */
   theme?: "dark" | "light";
+  /** Render the formatting toolbar above the editor. Defaults to false. */
+  toolbar?: boolean;
+  /** Upload handler. When provided, the toolbar shows an image button. */
+  onImageUpload?: (file: File) => Promise<string>;
+  /** Text shown when the document is empty. */
+  placeholder?: string;
   /** Class applied to the outer container div */
   className?: string;
   /** Inline styles for the outer container div */
   style?: React.CSSProperties;
-  /** Initial height. Defaults to "100%". Override with a px/vh value. */
+  /** Editor height. Defaults to "100%". Accepts any CSS length. */
   height?: string;
 };
 
@@ -25,6 +32,9 @@ export const InlineMarkdownEditor: React.FC<InlineMarkdownEditorProps> = ({
   value,
   onChange,
   theme = "dark",
+  toolbar = false,
+  onImageUpload,
+  placeholder,
   className,
   style,
   height = "100%",
@@ -32,29 +42,30 @@ export const InlineMarkdownEditor: React.FC<InlineMarkdownEditorProps> = ({
   const containerRef = React.useRef<HTMLDivElement>(null);
   const viewRef = React.useRef<EditorView | null>(null);
 
-  // Keep onChange stable in a ref so the CM6 listener never goes stale
   const onChangeRef = React.useRef(onChange);
-  React.useLayoutEffect(() => { onChangeRef.current = onChange; });
+  React.useLayoutEffect(() => {
+    onChangeRef.current = onChange;
+  });
 
-  // Flag: was the last doc change initiated from inside CM6?
-  // Used to skip the value-sync effect when we already have the latest content.
   const skipNextSync = React.useRef(false);
 
-  // ── Mount the editor once ────────────────────────────────────────────
+  // Mount the editor once
   React.useEffect(() => {
     if (!containerRef.current) return;
 
-    const updateListener = EditorView.updateListener.of((update: ViewUpdate) => {
-      if (update.docChanged) {
-        skipNextSync.current = true;
-        onChangeRef.current(update.state.doc.toString());
-      }
-    });
+    const updateListener = EditorView.updateListener.of(
+      (update: ViewUpdate) => {
+        if (update.docChanged) {
+          skipNextSync.current = true;
+          onChangeRef.current(update.state.doc.toString());
+        }
+      },
+    );
 
     const view = new EditorView({
       state: EditorState.create({
         doc: value,
-        extensions: [...buildExtensions(theme), updateListener],
+        extensions: [...buildExtensions(theme, placeholder), updateListener],
       }),
       parent: containerRef.current,
     });
@@ -68,12 +79,11 @@ export const InlineMarkdownEditor: React.FC<InlineMarkdownEditorProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // intentionally empty — mount once
 
-  // ── Sync external value changes into CM6 ────────────────────────────
+  // Sync external value changes into CM6
   React.useEffect(() => {
     const view = viewRef.current;
     if (!view) return;
 
-    // Skip if CM6 itself caused this value change
     if (skipNextSync.current) {
       skipNextSync.current = false;
       return;
@@ -83,13 +93,12 @@ export const InlineMarkdownEditor: React.FC<InlineMarkdownEditorProps> = ({
     if (current !== value) {
       view.dispatch({
         changes: { from: 0, to: current.length, insert: value },
-        // Don't push this onto the undo stack — it's an external change
         annotations: [],
       });
     }
   }, [value]);
 
-  // ── Swap theme at runtime via Compartment (no remount needed) ────────
+  // Swap theme at runtime via Compartment
   React.useEffect(() => {
     const view = viewRef.current;
     if (!view) return;
@@ -99,10 +108,15 @@ export const InlineMarkdownEditor: React.FC<InlineMarkdownEditorProps> = ({
   }, [theme]);
 
   return (
-    <div
-      ref={containerRef}
-      className={className}
-      style={{ height, ...style }}
-    />
+    <div className={className} style={style}>
+      {toolbar && (
+        <Toolbar
+          getView={() => viewRef.current}
+          theme={theme}
+          onImageUpload={onImageUpload}
+        />
+      )}
+      <div ref={containerRef} style={{ height }} />
+    </div>
   );
 };

@@ -1,7 +1,7 @@
 // src/editor.ts
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { history, defaultKeymap, historyKeymap, indentWithTab } from "@codemirror/commands";
-import { EditorView, keymap, drawSelection, dropCursor, rectangularSelection, crosshairCursor } from "@codemirror/view";
+import { EditorView, keymap, drawSelection, dropCursor, rectangularSelection, crosshairCursor, placeholder as placeholderExt } from "@codemirror/view";
 import { EditorState, Extension, Compartment } from "@codemirror/state";
 import { liveMarkdownDecorations } from "./decorations";
 import { darkTheme } from "./theme-dark";
@@ -13,8 +13,12 @@ export function getThemeExtension(theme: "dark" | "light"): Extension {
   return theme === "dark" ? darkTheme : lightTheme;
 }
 
-export function buildExtensions(theme: "dark" | "light"): Extension[] {
+export function buildExtensions(
+  theme: "dark" | "light",
+  placeholderText?: string,
+): Extension[] {
   return [
+    ...(placeholderText ? [placeholderExt(placeholderText)] : []),
     // Markdown language with GFM extensions
     markdown({ base: markdownLanguage }),
 
