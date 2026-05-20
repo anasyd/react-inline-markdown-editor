@@ -8,7 +8,7 @@ import {
   EditorView,
 } from "@codemirror/view";
 import { syntaxTree } from "@codemirror/language";
-import { RangeSetBuilder, EditorState } from "@codemirror/state";
+import { EditorState } from "@codemirror/state";
 
 // Zero-width invisible span — used to replace hidden syntax markers
 class HideWidget extends WidgetType {
@@ -220,16 +220,12 @@ function buildDecorations(view: EditorView): DecorationSet {
     }
   });
 
-  // Sort by from ASC, then to DESC (outer spans before inner for same start)
-  entries.sort((a, b) =>
-    a.from !== b.from ? a.from - b.from : b.to - a.to
+  // Decoration.set sorts by `from` AND `startSide` — RangeSetBuilder cannot,
+  // since mark and replace decorations carry different sides at the same offset.
+  return Decoration.set(
+    entries.map(({ from, to, deco }) => deco.range(from, to)),
+    true
   );
-
-  const builder = new RangeSetBuilder<Decoration>();
-  for (const { from, to, deco } of entries) {
-    builder.add(from, to, deco);
-  }
-  return builder.finish();
 }
 
 export const obsidianDecorations = ViewPlugin.fromClass(
