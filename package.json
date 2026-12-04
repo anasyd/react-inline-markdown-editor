@@ -1,7 +1,7 @@
 {
   "name": "react-inline-markdown-editor",
   "version": "2.1.0",
-  "description": "A React markdown editor with live preview, built on CodeMirror 6 — syntax markers reveal only on the active line.",
+  "description": "A React Markdown editor with live preview, powered by CodeMirror 6. Syntax markers appear on the active line.",
   "keywords": [
     "react",
     "markdown",
@@ -19,7 +19,7 @@
   "bugs": {
     "url": "https://github.com/anasyd/react-inline-markdown-editor/issues"
   },
-  "homepage": "https://github.com/anasyd/react-inline-markdown-editor#readme",
+  "homepage": "https://www.anasyd.com/MD",
   "sideEffects": false,
   "files": [
     "dist",
@@ -31,16 +31,22 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
-    }
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.16",
     "@types/node": "^24.3.1",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
