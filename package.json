@@ -48,6 +48,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
     "@size-limit/file": "^14.3.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
@@ -69,7 +70,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:package": "node scripts/check-client-directive.mjs && publint --pack npm && attw --pack .",
-    "size": "size-limit"
+    "size": "size-limit",
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts",
+    "release": "changeset publish"
   },
   "dependencies": {
     "@codemirror/commands": "^6.10.3",
