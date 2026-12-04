@@ -1,89 +1,72 @@
 # react-inline-markdown-editor
 
-A React markdown editor with live preview, built on [CodeMirror 6](https://codemirror.net/). Syntax markers (`**`, `#`, `` ` ``) stay hidden while you read and reveal only on the line your cursor is on — so the document looks rendered, but every character is still directly editable.
+A controlled React Markdown editor with inline preview, powered by CodeMirror 6. Markdown markers appear on the active line so you can edit the source in place.
 
-![react-inline-markdown-editor](https://raw.githubusercontent.com/anasyd/react-inline-markdown-editor/main/assets/screenshot.png)
+[![npm version](https://img.shields.io/npm/v/react-inline-markdown-editor)](https://www.npmjs.com/package/react-inline-markdown-editor)
+[![Monthly downloads](https://img.shields.io/npm/dm/react-inline-markdown-editor)](https://www.npmjs.com/package/react-inline-markdown-editor)
+[![MIT license](https://img.shields.io/npm/l/react-inline-markdown-editor)](LICENSE)
 
-## Features
+[Live demo](https://www.anasyd.com/MD) · [npm package](https://www.npmjs.com/package/react-inline-markdown-editor) · [Releases](https://github.com/anasyd/react-inline-markdown-editor/releases)
 
-- Live preview — headings, **bold**, *italic*, ~~strikethrough~~, `inline code`, links, images, blockquotes, lists and fenced code render in place
-- Syntax markers reveal on the active line and hide everywhere else
-- Bullet lists render with a `•` marker
-- Dark and light themes, swappable at runtime without remounting
-- GitHub Flavored Markdown
-- Controlled component — you own the markdown string
-- CodeMirror is a peer-installed dependency, not bundled (keeps your build lean)
+![Dark editor showing formatted headings, lists, and inline Markdown](https://raw.githubusercontent.com/anasyd/react-inline-markdown-editor/main/assets/screenshot.png)
+
+- Preview headings, emphasis, links, images, lists, quotes, and code as you type.
+- Enable a formatting toolbar and connect your own image upload handler.
+- Switch between dark and light themes while keeping editor focus and content.
 
 ## Install
 
-```bash
-npm i react-inline-markdown-editor
+```sh
+npm install react-inline-markdown-editor
 ```
 
-Peer deps: `react` and `react-dom` (>= 18). CodeMirror 6 packages install automatically.
+Requires React and React DOM 18 or later. The CodeMirror packages install automatically as dependencies.
 
 ## Quick start
 
 ```tsx
-import React from "react";
+"use client";
+
+import { useState } from "react";
 import { InlineMarkdownEditor } from "react-inline-markdown-editor";
 
 export default function App() {
-  const [value, setValue] = React.useState(`# Heading\n\nSome **bold** text.\n\n- a list item`);
+  const [markdown, setMarkdown] = useState("# Notes\n\nWrite **Markdown** here.");
 
   return (
     <InlineMarkdownEditor
-      value={value}
-      onChange={setValue}
-      theme="dark"
-      height="400px"
+      value={markdown}
+      onChange={setMarkdown}
+      height="320px"
+      placeholder="Write a note…"
+      toolbar
     />
   );
 }
 ```
 
+In a Next.js App Router project using 2.1.0, keep the `"use client"` directive on the file that wraps the editor.
+
 ## Props
 
-```ts
-export type InlineMarkdownEditorProps = {
-  /** Controlled markdown content. */
-  value: string;
-  /** Called on every change with the full new markdown string. */
-  onChange: (next: string) => void;
-  /** Visual theme. Defaults to "dark". */
-  theme?: "dark" | "light";
-  /** Class applied to the outer container div. */
-  className?: string;
-  /** Inline styles for the outer container div. */
-  style?: React.CSSProperties;
-  /** Editor height. Defaults to "100%". Accepts any CSS length. */
-  height?: string;
-};
-```
+| Prop | Type | Behavior |
+| --- | --- | --- |
+| `value` | `string` | Current Markdown document. |
+| `onChange` | `(next: string) => void` | Receives the full document after an edit. |
+| `theme` | `"dark" \| "light"` | Defaults to `"dark"`. Can change at runtime. |
+| `toolbar` | `boolean` | Shows formatting controls above the editor. Defaults to `false`. |
+| `onImageUpload` | `(file: File) => Promise<string>` | Adds an image button when the toolbar is enabled. Return the uploaded image URL to insert it as Markdown. |
+| `placeholder` | `string` | Text shown when the document is empty. Set it when mounting the editor. |
+| `height` | `string` | CSS height of the editor area. Defaults to `"100%"`. |
+| `className` | `string` | Class on the outer container. |
+| `style` | `React.CSSProperties` | Inline styles on the outer container. |
 
-## Keyboard behavior
+The editor uses CodeMirror's standard editing keymaps, including undo, redo, and Tab to indent. Raw HTML remains editable text. If your app renders the saved Markdown as HTML elsewhere, sanitize the generated HTML there.
 
-Standard CodeMirror editing keymaps: arrow-key navigation, undo/redo, `Tab` to indent, and the usual text-editing shortcuts.
+## Contributing
 
-## Theming
-
-`theme` switches between bundled dark and light palettes. Changing the prop at runtime swaps the theme via a CodeMirror compartment — no remount, no loss of focus or content. Wire it to your app's theme however you like:
-
-```tsx
-<InlineMarkdownEditor value={value} onChange={setValue} theme={isDark ? "dark" : "light"} />
-```
-
-## Security
-
-The editor renders text as text — markdown is never converted to HTML and never injected into the DOM. Pasting `<script>` or any HTML shows it as literal characters. To display the markdown elsewhere, render it yourself with a sanitizing pipeline (e.g. `marked` + `DOMPurify`).
-
-## Build & publish (maintainers)
-
-```bash
-npm run build
-npm publish --access public
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
 ## License
 
-MIT
+[MIT](LICENSE)
