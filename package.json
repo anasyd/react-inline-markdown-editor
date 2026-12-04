@@ -1,7 +1,7 @@
 {
   "name": "react-inline-markdown-editor",
   "version": "2.1.0",
-  "description": "A React markdown editor with live preview, built on CodeMirror 6 — syntax markers reveal only on the active line.",
+  "description": "A React Markdown editor with live preview, powered by CodeMirror 6. Syntax markers appear on the active line.",
   "keywords": [
     "react",
     "markdown",
@@ -19,7 +19,7 @@
   "bugs": {
     "url": "https://github.com/anasyd/react-inline-markdown-editor/issues"
   },
-  "homepage": "https://github.com/anasyd/react-inline-markdown-editor#readme",
+  "homepage": "https://www.anasyd.com/MD",
   "sideEffects": false,
   "files": [
     "dist",
@@ -31,27 +31,48 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
-    }
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.16",
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
+    "@size-limit/file": "^14.3.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^24.3.1",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
+    "jsdom": "^31.0.1",
+    "publint": "^0.3.25",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
+    "size-limit": "^14.3.0",
     "tsup": "^8.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "build": "tsup src/index.ts --dts --format cjs,esm --sourcemap --clean",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:package": "node scripts/check-client-directive.mjs && publint --pack npm && attw --pack .",
+    "size": "size-limit",
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts",
+    "release": "changeset publish"
   },
   "dependencies": {
     "@codemirror/commands": "^6.10.3",

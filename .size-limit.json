@@ -1,0 +1,4 @@
+[
+  { "path": "dist/index.mjs", "limit": "6 kB" },
+  { "path": "dist/index.cjs", "limit": "6 kB" }
+]

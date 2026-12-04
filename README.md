@@ -4,9 +4,11 @@ A controlled React Markdown editor with inline preview, powered by CodeMirror 6.
 
 [![npm version](https://img.shields.io/npm/v/react-inline-markdown-editor)](https://www.npmjs.com/package/react-inline-markdown-editor)
 [![Monthly downloads](https://img.shields.io/npm/dm/react-inline-markdown-editor)](https://www.npmjs.com/package/react-inline-markdown-editor)
+[![CI](https://github.com/anasyd/react-inline-markdown-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/anasyd/react-inline-markdown-editor/actions/workflows/ci.yml)
+[![Package bundle budget](https://img.shields.io/badge/bundle_budget-6_kB_per_entry-5865f2)](.size-limit.json)
 [![MIT license](https://img.shields.io/npm/l/react-inline-markdown-editor)](LICENSE)
 
-[Live demo](https://www.anasyd.com/MD) · [npm package](https://www.npmjs.com/package/react-inline-markdown-editor) · [Releases](https://github.com/anasyd/react-inline-markdown-editor/releases)
+[Live demo](https://www.anasyd.com/MD) · [npm package](https://www.npmjs.com/package/react-inline-markdown-editor) · [Releases](https://github.com/anasyd/react-inline-markdown-editor/releases) · [Changelog](CHANGELOG.md)
 
 ![Dark editor showing formatted headings, lists, and inline Markdown](https://raw.githubusercontent.com/anasyd/react-inline-markdown-editor/main/assets/screenshot.png)
 

@@ -1,8 +1,0 @@
-
-src
-tsconfig.json
-tsup.config.ts
-*.log
-*.map
-*.tgz
-.DS_Store
