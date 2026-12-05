@@ -46,6 +46,33 @@ describe("InlineMarkdownEditor", () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith("**bold text**Draft");
   });
 
+  it("applies a parent-transformed edit without echoing it to onChange", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <InlineMarkdownEditor value="Draft" onChange={onChange} toolbar />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Bold" }));
+
+    const transformed = onChange.mock.calls[0][0].toUpperCase();
+    rerender(<InlineMarkdownEditor value={transformed} onChange={onChange} toolbar />);
+
+    const view = EditorView.findFromDOM(screen.getByRole("textbox"));
+    expect(view?.state.doc.toString()).toBe("**BOLD TEXT**DRAFT");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("**bold text**Draft");
+  });
+
+  it("applies successive external values without firing onChange", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<InlineMarkdownEditor value="Draft" onChange={onChange} />);
+    const view = EditorView.findFromDOM(screen.getByRole("textbox"));
+
+    for (const value of ["", "Restored draft"]) {
+      rerender(<InlineMarkdownEditor value={value} onChange={onChange} />);
+      expect(view?.state.doc.toString()).toBe(value);
+      expect(onChange).not.toHaveBeenCalled();
+    }
+  });
+
   it("keeps the same focused textbox and content when switching themes", () => {
     const props = { value: "Draft notes", onChange: vi.fn() };
     const { rerender } = render(<InlineMarkdownEditor {...props} theme="dark" />);
