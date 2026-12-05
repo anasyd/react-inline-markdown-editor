@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a change to the editor or its public API.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the editing task or integration and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: How should the editor support it?
+      description: A before-and-after Markdown example or a React usage snippet can help.
+    validations:
+      required: true

@@ -1,0 +1,31 @@
+name: Bug report
+description: Report unexpected editor or package behavior.
+labels: [bug]
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the starting Markdown, cursor or selection, and the keys or clicks that trigger the bug. A playground link or small component is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the resulting Markdown or error message if relevant.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include package, React, and browser versions, plus your framework if applicable.
+    validations:
+      required: true

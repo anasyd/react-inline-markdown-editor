@@ -18,3 +18,9 @@ Run `npx changeset` for changes that should ship to npm. Use a patch for a fix, 
 The [Vite playground](examples/vite) runs the editor directly from this checkout.
 
 Before the first automated publish, register `release.yml` as the package's [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/) and enable GitHub Actions to create pull requests in the repository settings.
+
+## Issue triage and review
+
+The bug and feature forms apply the `bug` and `enhancement` labels. When a report needs more detail, ask for it in a comment and add `needs info`. The daily workflow posts a reminder after 30 days of inactivity and leaves the issue open. Remove `needs info` once the report has enough detail to investigate. Maintainers can run **Follow up on issues awaiting information** manually to initialize its labels before the first scheduled run.
+
+GitHub requests review from @anasyd when another contributor opens a ready-for-review pull request or marks a draft ready.
