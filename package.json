@@ -72,7 +72,7 @@
     "check:package": "node scripts/check-client-directive.mjs && publint --pack npm && attw --pack .",
     "size": "size-limit",
     "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts",
-    "release": "changeset publish"
+    "release": "changeset publish --stage"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
