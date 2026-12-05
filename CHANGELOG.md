@@ -1,5 +1,11 @@
 # react-inline-markdown-editor
 
+## 2.1.1
+
+### Patch Changes
+
+- 857fe80: Preserve the React client directive in both package entry points and resolve the correct TypeScript declarations for ESM and CommonJS consumers.
+
 ## 2.1.0
 
 - Added the optional formatting toolbar, custom image uploads, and empty-document placeholder.
