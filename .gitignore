@@ -7,5 +7,5 @@ dist
 .superpowers
 plan.md
 
-/website/.docusaurus/
-/website/build/
+/docs/.docusaurus/
+/docs/build/

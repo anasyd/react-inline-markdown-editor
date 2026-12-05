@@ -1,5 +1,7 @@
 # Contributing
 
+The editor source, tests, and build configuration live in `package/`. The [documentation site](docs/README.md) lives in `docs/`.
+
 Install the locked dependencies and build the package from the repository root.
 
 ```sh

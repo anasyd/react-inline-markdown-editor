@@ -8,11 +8,13 @@ updates:
       npm-dependencies:
         patterns: ["*"]
   - package-ecosystem: npm
-    directory: /examples/vite
+    directories:
+      - /docs
+      - /examples/vite
     schedule:
       interval: monthly
     groups:
-      playground-dependencies:
+      site-dependencies:
         patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /

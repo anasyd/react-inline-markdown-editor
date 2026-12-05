@@ -1,0 +1,82 @@
+{
+  "name": "react-inline-markdown-editor",
+  "version": "2.1.1",
+  "description": "A React Markdown editor with live preview, powered by CodeMirror 6. Syntax markers appear on the active line.",
+  "keywords": [
+    "react",
+    "markdown",
+    "editor",
+    "codemirror",
+    "live-preview",
+    "wysiwyg"
+  ],
+  "license": "MIT",
+  "author": "Anas Syed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anasyd/react-inline-markdown-editor.git",
+    "directory": "package"
+  },
+  "bugs": {
+    "url": "https://github.com/anasyd/react-inline-markdown-editor/issues"
+  },
+  "homepage": "https://anasyd.github.io/react-inline-markdown-editor/",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@size-limit/file": "^14.3.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.0.1",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "size-limit": "^14.3.0",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --dts --format cjs,esm --sourcemap --clean",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:package": "node scripts/check-client-directive.mjs && publint --pack npm && attw --pack .",
+    "size": "size-limit"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.6.0",
+    "@codemirror/view": "^6.44.2"
+  }
+}

@@ -39,7 +39,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm pkg set 'devDependencies.react=${{ matrix.react }}' 'devDependencies.react-dom=${{ matrix.react }}'
-      - run: npm install --no-save --package-lock=false "react@${{ matrix.react }}" "react-dom@${{ matrix.react }}"
+      - run: npm pkg set --workspace package 'devDependencies.react=${{ matrix.react }}' 'devDependencies.react-dom=${{ matrix.react }}'
+      - run: npm install --workspace package --no-save --package-lock=false "react@${{ matrix.react }}" "react-dom@${{ matrix.react }}"
       - run: npm ls react react-dom
       - run: npm test
