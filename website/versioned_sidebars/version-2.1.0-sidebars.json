@@ -1,0 +1,12 @@
+{
+  "docs": [
+    "index",
+    {
+      "type": "category",
+      "label": "Guides",
+      "items": ["customize", "upload-images"]
+    },
+    "api",
+    "upgrade"
+  ]
+}
