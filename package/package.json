@@ -61,11 +61,11 @@
     "react-dom": "^19.3.1",
     "size-limit": "^14.3.0",
     "tsup": "^9.0.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "scripts": {
-    "build": "tsup src/index.ts --dts --format cjs,esm --sourcemap --clean",
+    "build": "tsup && tsc --emitDeclarationOnly",
     "prepublishOnly": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

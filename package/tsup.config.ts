@@ -3,7 +3,6 @@ import { defineConfig } from "tsup";
 export default defineConfig({
   entry: ["src/index.ts"],
   format: ["esm", "cjs"],
-  dts: true,
   // Use esbuild's tree shaking because tsup's optional Rollup pass drops this directive.
   banner: { js: '"use client";' },
   sourcemap: true,
