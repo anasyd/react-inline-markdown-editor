@@ -1,6 +1,7 @@
 {
   "docs": [
     "index",
+    "installation",
     {
       "type": "category",
       "label": "Guides",

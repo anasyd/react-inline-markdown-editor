@@ -18,4 +18,4 @@ The package exports the named component `InlineMarkdownEditor` and the TypeScrip
 
 The editor uses CodeMirror keymaps for standard editing and undo and redo. Tab indents the document. Raw HTML remains editable Markdown source. If your app converts saved Markdown to HTML elsewhere, sanitize the generated HTML there.
 
-See the [quick start](./index.md) for a controlled editor example.
+See the [installation guide](./installation.md) for a controlled editor example.

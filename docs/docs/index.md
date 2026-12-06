@@ -1,46 +1,24 @@
 ---
-title: Get started
+title: React Inline Markdown Editor
+sidebar_label: Overview
 slug: /
 ---
 
-Add a Markdown editor to a React app. The editor shows Markdown syntax on the active line and previews formatting on the surrounding lines.
+React Inline Markdown Editor lets people write and preview Markdown in the same text area. On the line you're editing, you can see markers such as `#` and `**`. Move to another line and the editor displays the heading or bold text. Your React app receives the underlying Markdown string on every edit.
 
-## Quick start
+## Add the editor to your app
 
-Use an existing app with React and React DOM 18 or later. These steps use version 2.1.1.
+```bash
+npm install react-inline-markdown-editor
+```
 
-1. Install the package. npm installs the CodeMirror dependencies with it.
+**[Follow the installation guide](./installation.md)** to mount your first editor in React or Next.js and check that edits reach your app.
 
-   ```bash
-   npm install react-inline-markdown-editor@2.1.1
-   ```
+## Work with the editor
 
-2. Add this component and render it in your app. Keep the client directive if you use Next.js App Router.
-
-   ```tsx
-   "use client";
-
-   import { useState } from "react";
-   import { InlineMarkdownEditor } from "react-inline-markdown-editor";
-
-   export default function NotesEditor() {
-     const [markdown, setMarkdown] = useState("# Notes\n\nWrite **Markdown** here.");
-
-     return (
-       <InlineMarkdownEditor
-         value={markdown}
-         onChange={setMarkdown}
-         height="320px"
-       />
-     );
-   }
-   ```
-
-3. Place the cursor on the heading, then move down to the paragraph. The heading marker appears while you edit the heading. When you leave the line, the editor previews it as a heading.
-
-The state contains the complete Markdown string. Save it wherever your app stores drafts.
-
-- [Set a theme, height, placeholder, and toolbar](./customize.md)
-- [Connect image uploads](./upload-images.md)
-- [Look up component props](./api.md)
-- [Check release differences and upgrade steps](./upgrade.md)
+| I want to… | Read |
+| --- | --- |
+| Match the editor to my layout or enable formatting buttons | [Customize the editor](./customize.md) |
+| Let people upload an image from the toolbar | [Connect image uploads](./upload-images.md) |
+| Check a prop's type, default, or callback signature | [Component API](./api.md) |
+| Update an existing integration | [Upgrade guide](./upgrade.md) |
