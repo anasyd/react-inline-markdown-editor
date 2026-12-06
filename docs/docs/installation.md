@@ -9,19 +9,19 @@ From the directory containing your app’s `package.json`, run the command for y
 **npm**
 
 ```bash
-npm install react-inline-markdown-editor
+npm install react-inline-markdown-editor@2.1.2
 ```
 
 **pnpm**
 
 ```bash
-pnpm add react-inline-markdown-editor
+pnpm add react-inline-markdown-editor@2.1.2
 ```
 
 **Yarn**
 
 ```bash
-yarn add react-inline-markdown-editor
+yarn add react-inline-markdown-editor@2.1.2
 ```
 
 ## Create a note editor

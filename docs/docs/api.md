@@ -5,7 +5,7 @@ The package exports the named component `InlineMarkdownEditor` and the TypeScrip
 | Prop | Type | Default and behavior |
 | --- | --- | --- |
 | `value` | `string` | Required. The complete Markdown document. |
-| `onChange` | `(next: string) => void` | Required. Receives the complete Markdown string when the document changes. |
+| `onChange` | `(next: string) => void` | Required. Receives the complete Markdown string after a user edit, including toolbar edits. Updating `value` from the parent does not fire this callback. |
 | `theme` | `"dark" \| "light"` | `"dark"`. Supports changes while mounted. |
 | `height` | `string` | `"100%"`. Sets the height of the editor area. |
 | `className` | `string` | Applies a CSS class to the outer container. |

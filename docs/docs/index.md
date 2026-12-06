@@ -9,7 +9,7 @@ React Inline Markdown Editor lets people write and preview Markdown in the same 
 ## Add the editor to your app
 
 ```bash
-npm install react-inline-markdown-editor
+npm install react-inline-markdown-editor@2.1.2
 ```
 
 **[Follow the installation guide](./installation.md)** to mount your first editor in React or Next.js and check that edits reach your app.
