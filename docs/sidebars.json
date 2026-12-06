@@ -5,9 +5,10 @@
     {
       "type": "category",
       "label": "Guides",
-      "items": ["customize", "upload-images"]
+      "items": ["editing", "toolbar", "customize", "drafts", "upload-images"]
     },
     "api",
+    "troubleshooting",
     "upgrade"
   ]
 }
