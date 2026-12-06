@@ -1,5 +1,11 @@
 # react-inline-markdown-editor
 
+## 2.1.2
+
+### Patch Changes
+
+- 5427cd5: Apply parent-transformed values and external resets without firing a duplicate onChange callback.
+
 ## 2.1.1
 
 ### Patch Changes

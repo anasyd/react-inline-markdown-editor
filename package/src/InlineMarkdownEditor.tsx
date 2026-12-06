@@ -3,9 +3,11 @@
 
 import * as React from "react";
 import { EditorView, ViewUpdate } from "@codemirror/view";
-import { EditorState } from "@codemirror/state";
+import { Annotation, EditorState } from "@codemirror/state";
 import { buildExtensions, themeCompartment, getThemeExtension } from "./editor";
 import { Toolbar } from "./Toolbar";
+
+const externalValue = Annotation.define<boolean>();
 
 export type InlineMarkdownEditorProps = {
   /** Controlled markdown content */
@@ -47,16 +49,13 @@ export const InlineMarkdownEditor: React.FC<InlineMarkdownEditorProps> = ({
     onChangeRef.current = onChange;
   });
 
-  const skipNextSync = React.useRef(false);
-
   // Mount the editor once
   React.useEffect(() => {
     if (!containerRef.current) return;
 
     const updateListener = EditorView.updateListener.of(
       (update: ViewUpdate) => {
-        if (update.docChanged) {
-          skipNextSync.current = true;
+        if (update.transactions.some(tr => tr.docChanged && !tr.annotation(externalValue))) {
           onChangeRef.current(update.state.doc.toString());
         }
       },
@@ -84,16 +83,11 @@ export const InlineMarkdownEditor: React.FC<InlineMarkdownEditorProps> = ({
     const view = viewRef.current;
     if (!view) return;
 
-    if (skipNextSync.current) {
-      skipNextSync.current = false;
-      return;
-    }
-
     const current = view.state.doc.toString();
     if (current !== value) {
       view.dispatch({
         changes: { from: 0, to: current.length, insert: value },
-        annotations: [],
+        annotations: externalValue.of(true),
       });
     }
   }, [value]);

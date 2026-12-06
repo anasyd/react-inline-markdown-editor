@@ -18,7 +18,7 @@ module.exports = {
         sidebarPath: require.resolve('./sidebars.json'),
         lastVersion: 'current',
         versions: {
-          current: { label: '2.1.1 (latest)', path: '' },
+          current: { label: '2.1.2 (latest)', path: '' },
           '2.1.0': { banner: 'none' },
           '2.0.4': { label: '2.0.x' },
           '1.0.2': { label: '1.0.2 (source snapshot)' },

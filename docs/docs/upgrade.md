@@ -1,9 +1,13 @@
-# Upgrade to 2.1.1
+# Upgrade to 2.1.2
 
-Version 2.1.1 preserves the React client directive in the ESM and CommonJS entry points and provides TypeScript declarations for both module formats. It keeps the component props from 2.1.0.
+Version 2.1.2 updates the editor when your app resets or transforms its controlled value. These updates no longer trigger a duplicate `onChange` callback.
+
+## From 2.1.0 or 2.1.1
+
+Install the patch release with your existing props. Version 2.1.1 preserves the React client directive in the ESM and CommonJS entry points and provides TypeScript declarations for both module formats. It keeps the component props from 2.1.0.
 
 ```bash
-npm install react-inline-markdown-editor@2.1.1
+npm install react-inline-markdown-editor@2.1.2
 ```
 
 ## From 2.0.x
