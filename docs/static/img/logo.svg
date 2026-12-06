@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">React Inline Markdown Editor</title>
+  <rect width="64" height="64" rx="14" fill="#25232b"/>
+  <path fill="#f9eee2" d="M4 18h3l3 6H7zm51 0h3l3 6h-3z"/>
+  <rect x="6" y="39" width="3" height="3" rx=".6" fill="#f9eee2"/>
+  <g fill="none" stroke="#f9eee2" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M14 42V28h-3m3 4q0-3.5 3.5-3.5h1q3 0 3 3.5v10m0-10q0-3.5 3.5-3.5h1q3 0 3 3.5v10"/>
+    <path d="M45.5 21v21h3m-3-10q0-3.5-3.5-3.5h-4q-4 0-4 4v5q0 4 4 4h4q3.5 0 3.5-3.5"/>
+  </g>
+  <rect x="51" y="18" width="2" height="28" fill="#4AF068"/>
+</svg>

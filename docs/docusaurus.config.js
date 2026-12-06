@@ -4,6 +4,7 @@ module.exports = {
   title: 'React Inline Markdown Editor',
   url: 'https://anasyd.github.io',
   baseUrl: '/react-inline-markdown-editor/',
+  favicon: 'img/logo.svg',
   organizationName: 'anasyd',
   projectName: 'react-inline-markdown-editor',
   trailingSlash: true,
@@ -27,7 +28,11 @@ module.exports = {
     }],
   ],
   themeConfig: {
+    footer: {
+      copyright: 'Maintained by <a href="https://anasyd.com">anasyd</a>',
+    },
     navbar: {
+      logo: { alt: '', src: 'img/logo.svg', width: 32, height: 32 },
       title: 'React Inline Markdown Editor',
       items: [
         { type: 'docsVersionDropdown', position: 'left' },
